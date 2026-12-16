@@ -79,7 +79,7 @@ img, video, iframe { display: block; }
 
 /* 5 · films */
 .slate { padding: calc(var(--bar) + 2vh) var(--g) 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); align-items: end; }
-.slate-mark { display: flex; font-weight: 600; white-space: nowrap; }
+.slate-mark { display: flex; width: 80%; font-weight: 600; white-space: nowrap; }
 /* JS sets font-size so the ink spans the first column exactly; the em offsets are Inter's side bearings */
 .slate-mark > span { font-size: 25vw; letter-spacing: -.065em; line-height: .78; margin-left: -.03em; padding-right: .055em; padding-bottom: .2em; }
 /* each letter is a window onto a film (background-clip: text); padding covers the glyph's overhang, the margins cancel it */

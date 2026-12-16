@@ -190,17 +190,15 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* wordmark as a monitor wall: every letter is a window onto a film,    */
-  /* the letters cut between films on an edit rhythm. All letters share   */
-  /* one picture plane, so when they show the same film it reads as one   */
-  /* continuous image through the whole name (hover a letter).            */
+  /* wordmark: black at rest. Each letter stands for one film; hovering   */
+  /* a letter fills the whole name with that film (all letters share one  */
+  /* picture plane, so it reads as one image), click opens it.            */
   /* ------------------------------------------------------------------ */
 
   const ls = $$('.l', mark);
   const now = $('[data-now]');
   const pool = films.map((f, i) => i);
-  const stillLoaded = new Set(); // films whose still has loaded
-  pool.forEach((i) => { const im = new Image(); im.onload = () => stillLoaded.add(i); im.src = films[i].still; });
+  if (FINE) pool.forEach((i) => { new Image().src = films[i].still; }); // warm the cache so hover never flashes
   const shows = ls.map((_, k) => pool.length ? pool[k % pool.length] : -1); // film index per letter
   let held = -1; // film every letter shows while a letter is hovered
   let live = false;
@@ -217,38 +215,17 @@
     });
   }
 
-  function paintLetter(k) {
-    const i = held >= 0 ? held : shows[k];
-    if (!live || i < 0) return;
-    ls[k].style.backgroundImage = `url("${films[i].still}")`;
-    ls[k].dataset.film = i;
+  function paintLetter(k) { // black at rest; while a letter is hovered every letter shows that film
+    ls[k].style.backgroundImage = held >= 0 ? `url("${films[held].still}")` : '';
   }
   const caption = (i) => { now.textContent = i >= 0 ? join([films[i].client, films[i].title], ' — ') : ''; };
 
-  function cut() {
-    if (held < 0 && !document.hidden && view === 'films' && th.hidden && pool.length > 1) {
-      const k = Math.floor(Math.random() * ls.length);
-      const free = pool.filter((i) => stillLoaded.has(i) && !shows.includes(i));
-      const next = (free.length ? free : pool.filter((i) => i !== shows[k]))[Math.floor(Math.random() * (free.length || pool.length - 1))];
-      if (next !== undefined) { shows[k] = next; paintLetter(k); caption(next); }
-    }
-    setTimeout(cut, 420 + Math.random() * 900); // irregular, like an edit, never a metronome
-  }
-
-  function startWall() { // after the loader: ink letters cut to footage one by one, left to right
-    if (!pool.length) return;
-    ls.forEach((l, k) => setTimeout(() => {
-      live = true;
-      paintLetter(k);
-      mark.classList.add('is-live');
-      if (k === ls.length - 1) { caption(shows[k]); if (!REDUCE) setTimeout(cut, 900); }
-    }, REDUCE ? 0 : 160 + k * 140));
-  }
+  function startWall() { if (pool.length && FINE) { live = true; mark.classList.add('is-live'); } }
 
   /* the letters' padded boxes overlap, so pick the letter whose centre is nearest the pointer */
   const letterAt = (x) => ls.reduce((b, l, k) => { const r = l.getBoundingClientRect(), d = Math.abs((r.left + r.right) / 2 - x); return d < b.d ? { k, d } : b; }, { k: 0, d: Infinity }).k;
-  mark.dataset.cursor = '▶ Play';
-  mark.addEventListener('click', (e) => { const i = held >= 0 ? held : shows[letterAt(e.clientX)]; if (live && i >= 0) location.hash = `#/film/${films[i].id}`; });
+  if (FINE) mark.dataset.cursor = '▶ Play';
+  mark.addEventListener('click', () => { if (live && held >= 0) location.hash = `#/film/${films[held].id}`; });
   if (FINE) {
     mark.addEventListener('pointermove', (e) => {
       const i = shows[letterAt(e.clientX)];
@@ -257,7 +234,7 @@
       ls.forEach((_, j) => paintLetter(j));
       caption(held);
     });
-    mark.addEventListener('pointerleave', () => { held = -1; ls.forEach((_, j) => paintLetter(j)); });
+    mark.addEventListener('pointerleave', () => { held = -1; ls.forEach((_, j) => paintLetter(j)); caption(-1); });
   }
   const barMark = $('.bar-mark');
   new IntersectionObserver(([e]) => {
