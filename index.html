@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>oljev — Video &amp; Photography</title>
+  <meta name="description" content="oljev — films and photographs.">
+  <meta name="robots" content="noindex, nofollow"><!-- remove at launch, together with placeholder: true -->
+  <meta name="theme-color" content="#f6f5f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23e0291b'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip mono" href="#main">Skip to content</a>
+
+  <header class="bar mono">
+    <a class="bar-mark" href="#/" aria-label="oljev — home">oljev</a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="#/" data-nav="films">Films<sup data-count="films"></sup></a>
+      <a href="#/photos" data-nav="photos">Photos<sup data-count="photos"></sup></a>
+      <a href="#/info" data-nav="info">Info</a>
+    </nav>
+    <p class="bar-clock" aria-hidden="true" data-clock></p>
+  </header>
+  <i class="rec" aria-hidden="true"></i><!-- outside the header: its blend mode would turn red cyan -->
+
+  <main id="main">
+    <!-- FILMS ---------------------------------------------------------->
+    <section class="view" id="films" data-view="films" aria-labelledby="films-h">
+      <div class="slate">
+        <h1 class="slate-mark" id="films-h"><span data-fit>oljev</span></h1>
+        <p class="slate-line mono"><span data-role></span><span class="slate-now" data-now aria-hidden="true"></span><span class="slate-scroll" aria-hidden="true">Scroll ↓</span></p>
+      </div>
+
+      <div class="toolbar mono">
+        <p data-cats>Films <span class="dim">(<span data-count="films"></span>)</span></p>
+        <div class="toggle" role="group" aria-label="Layout">
+          <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+          <span class="dim" aria-hidden="true">/</span>
+          <button type="button" data-layout="index" aria-pressed="false">Index</button>
+        </div>
+      </div>
+
+      <ol class="grid" data-films></ol>
+      <ol class="index mono" data-index hidden></ol>
+      <p class="yt-note mono dim">Films stream from YouTube in privacy-enhanced mode — nothing connects to Google until you press play.</p>
+    </section>
+
+    <!-- PHOTOS --------------------------------------------------------->
+    <section class="view" id="photos" data-view="photos" aria-labelledby="photos-h" hidden>
+      <div class="toolbar toolbar--top mono">
+        <h1 id="photos-h">Photos <span class="dim">(<span data-count="photos"></span>)</span></h1>
+      </div>
+      <div class="masonry" data-photos></div>
+    </section>
+
+    <!-- INFO ----------------------------------------------------------->
+    <section class="view" id="info" data-view="info" aria-labelledby="info-h" hidden>
+      <div class="info">
+        <h1 class="visually-hidden" id="info-h">Info</h1>
+        <p class="info-statement" data-statement></p>
+        <dl class="info-cols mono">
+          <div data-if="contact"><dt>Contact</dt><dd data-contact></dd></div>
+          <div data-if="services"><dt>Services</dt><dd data-services></dd></div>
+          <div data-if="clients"><dt>Selected clients</dt><dd data-clients></dd></div>
+          <div><dt>Legal</dt><dd><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></dd></div>
+          <div><dt>Site</dt><dd><a href="https://janssonliam.de" rel="noopener">Site by JANSSON</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono dim">
+    <p>© <span data-year></span> <span data-name></span></p>
+    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  </footer>
+
+  <!-- THEATRE (films) --------------------------------------------------->
+  <div class="theatre" role="dialog" aria-modal="true" aria-labelledby="th-title" hidden>
+    <div class="th-top mono">
+      <p data-th-count></p>
+      <button type="button" class="th-close" data-close>Close <span class="dim">(Esc)</span></button>
+    </div>
+    <div class="th-stage"><div class="th-frame" data-th-frame></div></div>
+    <div class="th-bottom mono">
+      <div>
+        <h2 id="th-title" data-th-title></h2>
+        <p class="dim" data-th-sub></p>
+      </div>
+      <div class="th-nav">
+        <button type="button" data-prev>← Prev</button>
+        <button type="button" data-next>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWER (photos) --------------------------------------------------->
+  <div class="viewer" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
+    <div class="vw-top mono">
+      <p data-vw-count></p>
+      <button type="button" data-close>Close <span class="dim">(Esc)</span></button>
+    </div>
+    <div class="vw-stage" data-vw-stage></div>
+    <button type="button" class="vw-half vw-half--prev" data-prev aria-label="Previous photograph"></button>
+    <button type="button" class="vw-half vw-half--next" data-next aria-label="Next photograph"></button>
+  </div>
+
+  <div class="cursor mono" aria-hidden="true"></div>
+  <div class="peek" aria-hidden="true"><img alt=""></div>
+  <p class="badge mono" hidden>Preview — placeholder content</p>
+  <div class="loader mono" aria-hidden="true"><span data-loader>000</span></div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/films-meta.js"></script>
+  <script src="assets/js/photos.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

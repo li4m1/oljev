@@ -1,0 +1,5 @@
+# the repo root is served publicly by GitHub Pages
+originals/
+*.md
+.DS_Store
+shots/
