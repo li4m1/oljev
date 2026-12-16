@@ -95,6 +95,7 @@ img, video, iframe { display: block; }
 .slate-scroll { text-align: right; }
 .toolbar { display: flex; justify-content: space-between; align-items: baseline; padding: 7vh var(--g) 14px; }
 .toolbar--top { padding-top: calc(var(--bar) + 12vh); }
+.slate + .toolbar { padding-top: 24px; } /* films follow the name directly */
 .toggle { display: flex; gap: 8px; }
 .toggle button, [data-cat] { color: var(--mid); transition: color .3s; }
 .toggle button:hover, .toggle button[aria-pressed="true"], [data-cat]:hover, [data-cat][aria-pressed="true"] { color: var(--ink); }
